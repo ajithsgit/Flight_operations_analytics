@@ -1,0 +1,43 @@
+[2026-01-26T06:08:53.182+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-26T06:08:53.329+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flights_ops_medallion_pipe.silver_transform manual__2026-01-26T06:08:40.292227+00:00 [queued]>
+[2026-01-26T06:08:53.341+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flights_ops_medallion_pipe.silver_transform manual__2026-01-26T06:08:40.292227+00:00 [queued]>
+[2026-01-26T06:08:53.348+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-01-26T06:08:53.368+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): silver_transform> on 2026-01-26 06:08:40.292227+00:00
+[2026-01-26T06:08:53.378+0000] {standard_task_runner.py:64} INFO - Started process 380 to run task
+[2026-01-26T06:08:53.384+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', '***_ops_medallion_pipe', 'silver_transform', 'manual__2026-01-26T06:08:40.292227+00:00', '--job-id', '18', '--raw', '--subdir', 'DAGS_FOLDER/flight-pipelines.py', '--cfg-path', '/tmp/tmp27pqi0yp']
+[2026-01-26T06:08:53.391+0000] {standard_task_runner.py:91} INFO - Job 18: Subtask silver_transform
+[2026-01-26T06:08:53.490+0000] {task_command.py:426} INFO - Running <TaskInstance: flights_ops_medallion_pipe.silver_transform manual__2026-01-26T06:08:40.292227+00:00 [running]> on host 9cc63f80fb8b
+[2026-01-26T06:08:53.693+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='***_ops_medallion_pipe' AIRFLOW_CTX_TASK_ID='silver_transform' AIRFLOW_CTX_EXECUTION_DATE='2026-01-26T06:08:40.292227+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-26T06:08:40.292227+00:00'
+[2026-01-26T06:08:53.695+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-26T06:08:53.820+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-26T06:08:53.822+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/scripts/silver_transform.py", line 24, in run_silver_transform
+    df_raw.columns[
+  File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/indexes/range.py", line 994, in __getitem__
+    return super().__getitem__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 5383, in __getitem__
+    result = getitem(key)
+             ^^^^^^^^^^^^
+IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices
+[2026-01-26T06:08:53.858+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=***_ops_medallion_pipe, task_id=silver_transform, run_id=manual__2026-01-26T06:08:40.292227+00:00, execution_date=20260126T060840, start_date=20260126T060853, end_date=20260126T060853
+[2026-01-26T06:08:53.883+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 18 for task silver_transform (only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices; 380)
+[2026-01-26T06:08:53.921+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-01-26T06:08:53.956+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-01-26T06:08:53.968+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

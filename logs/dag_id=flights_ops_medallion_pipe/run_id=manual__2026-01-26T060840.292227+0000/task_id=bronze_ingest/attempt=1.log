@@ -1,0 +1,17 @@
+[2026-01-26T06:08:45.635+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-26T06:08:45.786+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flights_ops_medallion_pipe.bronze_ingest manual__2026-01-26T06:08:40.292227+00:00 [queued]>
+[2026-01-26T06:08:45.798+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flights_ops_medallion_pipe.bronze_ingest manual__2026-01-26T06:08:40.292227+00:00 [queued]>
+[2026-01-26T06:08:45.804+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-01-26T06:08:45.824+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): bronze_ingest> on 2026-01-26 06:08:40.292227+00:00
+[2026-01-26T06:08:45.833+0000] {standard_task_runner.py:64} INFO - Started process 364 to run task
+[2026-01-26T06:08:45.839+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', '***_ops_medallion_pipe', 'bronze_ingest', 'manual__2026-01-26T06:08:40.292227+00:00', '--job-id', '17', '--raw', '--subdir', 'DAGS_FOLDER/flight-pipelines.py', '--cfg-path', '/tmp/tmp2cl9qgj5']
+[2026-01-26T06:08:45.845+0000] {standard_task_runner.py:91} INFO - Job 17: Subtask bronze_ingest
+[2026-01-26T06:08:45.931+0000] {task_command.py:426} INFO - Running <TaskInstance: flights_ops_medallion_pipe.bronze_ingest manual__2026-01-26T06:08:40.292227+00:00 [running]> on host 9cc63f80fb8b
+[2026-01-26T06:08:46.081+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='***_ops_medallion_pipe' AIRFLOW_CTX_TASK_ID='bronze_ingest' AIRFLOW_CTX_EXECUTION_DATE='2026-01-26T06:08:40.292227+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-26T06:08:40.292227+00:00'
+[2026-01-26T06:08:46.084+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-26T06:09:09.257+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-01-26T06:09:09.259+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-26T06:08:48.093+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=***_ops_medallion_pipe, task_id=bronze_ingest, run_id=manual__2026-01-26T06:08:40.292227+00:00, execution_date=20260126T060840, start_date=20260126T060845, end_date=20260126T060848
+[2026-01-26T06:08:48.169+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-01-26T06:08:48.202+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-01-26T06:08:48.206+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
